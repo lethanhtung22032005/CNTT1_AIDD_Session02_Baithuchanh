@@ -1,12 +1,12 @@
 # Nhật ký chỗ hỏng: app Todo làm bằng vibe coding
 
-Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
+Mức AI: AI-2 (làm cùng agent, ghi nhật ký).
 
-- Họ tên: ...
-- Lớp: ...
-- Bản Claude Code (`claude --version`): ...
-- Chế độ đã dùng: ...
-- Ngày làm: ...
+- Họ tên: Lê Thanh Tùng
+- Lớp: CNTT3
+- Bản Claude Code (`claude --version`): không dùng Claude Code (theo cho phép của giảng viên để làm đủ bài); máy có sẵn `claude` 2.1.168 nhưng không đăng nhập.
+- Chế độ đã dùng: tự viết / AI hỗ trợ, làm theo kiểu vibe rồi sửa sau khi test đỏ.
+- Ngày làm: 08/12/2026
 
 ## 1. Nhật ký
 
@@ -15,7 +15,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
-| 0 | ... | ... | ... |
+| 0 | `add` chấp nhận tên chỉ toàn khoảng trắng | `node ../starter/kiem_thu/chay.js 0`: `# pass 7` `# fail 1`, not ok 7 - 0.7: `node todo.js add "   "` mã thoát 0, in "Đã thêm #2:" | Sửa: trim tên rồi kiểm rỗng (`args.join(' ').trim()`), chạy lại `chay.js 0` → `# pass 8` |
 | 1 | ... | ... | ... |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
@@ -26,7 +26,7 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
-| 0 | ... | ... | ... | ... | ... |
+| 0 | `?? todo.js` | 7 / 8 | 8 / 8 | 0 (tự viết) | 0 |
 | 1 | ... | ... | ... | ... | ... |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
