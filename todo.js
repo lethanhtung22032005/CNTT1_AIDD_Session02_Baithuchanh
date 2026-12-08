@@ -17,11 +17,16 @@ function fail(message) {
   process.exit(1);
 }
 
+function cleanTitle(text) {
+  const title = (text || '').trim();
+  if (!title) fail('Tên việc không được rỗng.');
+  return title;
+}
+
 const [command, ...args] = process.argv.slice(2);
 
 if (command === 'add') {
-  const title = args.join(' ').trim();
-  if (!title) fail('Thiếu tên việc.');
+  const title = cleanTitle(args.join(' '));
   const data = load();
   const task = { id: data.nextId, title, done: false };
   data.tasks.push(task);
@@ -45,6 +50,13 @@ if (command === 'add') {
   task.done = true;
   save(data);
   console.log(`Đã xong #${task.id}: ${task.title}`);
+} else if (command === 'rename') {
+  const data = load();
+  const task = data.tasks.find(t => t.id === Number(args[0]));
+  if (!task) fail(`Không có việc #${args[0]}.`);
+  task.title = cleanTitle(args.slice(1).join(' '));
+  save(data);
+  console.log(`Đã đổi tên #${task.id}: ${task.title}`);
 } else {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"');
 }
