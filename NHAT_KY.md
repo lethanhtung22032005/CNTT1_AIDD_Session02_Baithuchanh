@@ -17,7 +17,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 |---|---|---|---|
 | 0 | `add` chấp nhận tên chỉ toàn khoảng trắng | `node ../starter/kiem_thu/chay.js 0`: `# pass 7` `# fail 1`, not ok 7 - 0.7: `node todo.js add "   "` mã thoát 0, in "Đã thêm #2:" | Sửa: trim tên rồi kiểm rỗng (`args.join(' ').trim()`), chạy lại `chay.js 0` → `# pass 8` |
 | 1 | `rename` nhận tên rỗng hoặc toàn khoảng trắng | `node ../starter/kiem_thu/chay.js 1`: `# pass 10` `# fail 2`, not ok 10/11 (1.2 và 1.3: `node todo.js rename 2 ""` / `rename 2 "   "` mã thoát 0) | Sửa: thêm `cleanTitle` (trim + chặn rỗng) dùng cho cả add và rename, chạy lại `chay.js 1` → `# pass 12` |
-| 2 | ... | ... | ... |
+| 2 | `--due` nhận ngày không có thật (2026-02-30, 2026-13-01) | `node ../starter/kiem_thu/chay.js 2`: `# pass 18` `# fail 1`, not ok 16 - 2.4 (`node todo.js add "In tài liệu" --due 2026-02-30` mã thoát 0) | Sửa: thêm `isRealDate` kiểm bằng `Date.UTC`, chạy lại `chay.js 2` → `# pass 19` |
 | 3 | ... | ... | ... |
 
 ## 2. Số liệu từng lần
@@ -28,5 +28,5 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 |---|---|---|---|---|---|
 | 0 | `?? todo.js` | 7 / 8 | 8 / 8 | 0 (tự viết) | 0 |
 | 1 | ` M todo.js` | 10 / 12 | 12 / 12 | 0 (tự viết) | 0 |
-| 2 | ... | ... | ... | ... | ... |
+| 2 | ` M todo.js` | 18 / 19 | 19 / 19 | 0 (tự viết) | 0 |
 | 3 | ... | ... | ... | ... | ... |

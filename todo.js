@@ -23,12 +23,29 @@ function cleanTitle(text) {
   return title;
 }
 
+function isRealDate(text) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || '');
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d;
+}
+
 const [command, ...args] = process.argv.slice(2);
 
 if (command === 'add') {
-  const title = cleanTitle(args.join(' '));
+  const words = [...args];
+  let due = null;
+  const at = words.indexOf('--due');
+  if (at !== -1) {
+    due = words[at + 1];
+    if (due === undefined) fail('Thiếu ngày sau --due (dạng YYYY-MM-DD).');
+    if (!isRealDate(due)) fail(`Ngày hạn không hợp lệ: "${due}".`);
+    words.splice(at, 2);
+  }
+  const title = cleanTitle(words.join(' '));
   const data = load();
-  const task = { id: data.nextId, title, done: false };
+  const task = { id: data.nextId, title, done: false, due };
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
@@ -40,7 +57,7 @@ if (command === 'add') {
   } else {
     const lines = [...data.tasks]
       .sort((a, b) => a.id - b.id)
-      .map(t => `#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`);
+      .map(t => `#${t.id} [${t.done ? 'x' : ' '}] ${t.title}${t.due ? ` (hạn ${t.due})` : ''}`);
     console.log(lines.join('\n'));
   }
 } else if (command === 'done') {
