@@ -31,6 +31,17 @@ function isRealDate(text) {
   return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d;
 }
 
+function parseId(text) {
+  if (!/^\d+$/.test(text || '')) fail(`Số việc không hợp lệ: "${text || ''}".`);
+  return Number(text);
+}
+
+function findTask(data, idText) {
+  const task = data.tasks.find(t => t.id === parseId(idText));
+  if (!task) fail(`Không có việc #${idText}.`);
+  return task;
+}
+
 const [command, ...args] = process.argv.slice(2);
 
 if (command === 'add') {
@@ -62,18 +73,23 @@ if (command === 'add') {
   }
 } else if (command === 'done') {
   const data = load();
-  const task = data.tasks.find(t => t.id === Number(args[0]));
-  if (!task) fail(`Không có việc #${args[0]}.`);
+  const task = findTask(data, args[0]);
   task.done = true;
   save(data);
   console.log(`Đã xong #${task.id}: ${task.title}`);
 } else if (command === 'rename') {
   const data = load();
-  const task = data.tasks.find(t => t.id === Number(args[0]));
-  if (!task) fail(`Không có việc #${args[0]}.`);
+  const task = findTask(data, args[0]);
   task.title = cleanTitle(args.slice(1).join(' '));
   save(data);
   console.log(`Đã đổi tên #${task.id}: ${task.title}`);
+} else if (command === 'delete') {
+  const data = load();
+  const task = findTask(data, args[0]);
+  const index = data.tasks.indexOf(task);
+  data.tasks.splice(index, 1);
+  save(data);
+  console.log(`Đã xóa #${task.id}: ${task.title}`);
 } else {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>"');
+  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số> | rename <số> "<tên mới>" | delete <số>');
 }
